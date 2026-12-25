@@ -20,7 +20,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 
-@Autonomous(name = "Auto Red Hive", group = "Pedro")
+@Autonomous(name = "Red Hive", group = "Pedro")
 public class RedHive extends OpMode {
     private DcMotor intake, feeder, lShooter, rShooter;
     private Servo actuator, arm;
@@ -28,11 +28,11 @@ public class RedHive extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose   = p.of(8, 59, 0);
-    private final Pose scorePose   = p.of(24, 59, 0);
-    private final Pose flowerPose  = p.of(8, 48, 180);
-    private final Pose parkPose    = p.of(22, 8, 90);
-    private final Pose controlPose = p.of(24, 48, 90);
+    private final Pose startPose   = p.of(59, 136, 90);
+    private final Pose scorePose   = p.of(59, 120, 90);
+    private final Pose flowerPose  = p.of(48, 136, 180);
+    private final Pose parkPose    = p.of(8, 122, 0);
+    private final Pose controlPose = p.of(48, 120, 180);
 
     private Path startToScore()  { return line(startPose, scorePose).linear(startPose, scorePose); }
     private Path scoreToFlower() { return curve(scorePose, controlPose, flowerPose).linear(scorePose, flowerPose); }
