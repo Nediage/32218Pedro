@@ -24,6 +24,7 @@ import static com.pedropathing.ivy.commands.Commands.waitMs;
 public class RedHive extends OpMode {
     private DcMotor intake, feeder, lShooter, rShooter;
     private Servo actuator, arm;
+    private boolean wide;
 
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
@@ -60,10 +61,13 @@ public class RedHive extends OpMode {
                 instant(() -> { feeder.setPower(0.0); intake.setPower(0.0); })
         );
     }
+    private Command actuator(boolean wide) { return instant(() -> actuator.setPosition(wide ? 0.16 : 0.45));
+    }
 
     private Command autoRoutine() {
         return sequential(
                 shooters(true),
+                actuator(true),
                 follow(follower, startToScore()),
                 waitMs(500),              // let shooters spin up; tune this
                 shoot(),
