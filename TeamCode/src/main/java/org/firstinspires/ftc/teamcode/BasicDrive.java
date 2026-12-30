@@ -17,8 +17,6 @@ public class BasicDrive extends LinearOpMode {
     private DcMotor Feeder  = null;
     private DcMotor LShooter= null;
     private DcMotor RShooter= null;
-    
-    private Servo   Safety  = null;
     private Servo   Actuator= null;
     private Servo   Arm     = null;
     
@@ -39,7 +37,6 @@ public class BasicDrive extends LinearOpMode {
         LShooter= hardwareMap.get(DcMotor.class, "leftShooter");
         RShooter= hardwareMap.get(DcMotor.class, "rightShooter");
         Actuator= hardwareMap.get(Servo.class, "actuator");
-        Safety  = hardwareMap.get(Servo.class, "safety");
         Arm     = hardwareMap.get(Servo.class, "arm");
         
         FLMotor.setDirection(DcMotor.Direction.FORWARD);
@@ -112,21 +109,19 @@ public class BasicDrive extends LinearOpMode {
             } else {
                 Feeder.setPower(0.0);
             }
-            if (gamepad1.right_bumper && Arm.getPosition()==(0.59)) {
-                Arm.setPosition(0.13);
-            } else if (gamepad1.right_bumper && Arm.getPosition()==(0.13)) {
-                Arm.setPosition(0.59);
+            if (gamepad1.right_bumper && Arm.getPosition() ==(0.55)) {
+                Arm.setPosition(0.09);
+                sleep(500);
+            } else if (gamepad1.right_bumper && !(Arm.getPosition()==(0.055))) {
+                Arm.setPosition(0.55);
+                sleep(500);
             }
-              
-            if (gamepad2.right_bumper) {
-                Safety.setPosition(0.0);
-            } else if (gamepad2.left_bumper) {
-                Safety.setPosition(0.35);
-            }
+
             if (gamepad2.left_stick_button) {
                 Shooters(3);
             }
-            telemetry.addData("Actuator Servo position", Actuator.getPosition());
+            telemetry.addData("Actuator Servo Position", Actuator.getPosition());
+            telemetry.addData("Arm Servo Position", Arm.getPosition());
             telemetry.update();
         }
         
@@ -144,14 +139,14 @@ public class BasicDrive extends LinearOpMode {
     }
     public void Shooters(int mode) {
         if (mode == 1) {
-            LShooter.setPower(0.3);
-            RShooter.setPower(0.3);
+            LShooter.setPower(1.0);
+            RShooter.setPower(1.0);
         } else if (mode == 0) {
             LShooter.setPower(0.0);
             RShooter.setPower(0.0);
         } else if (mode == 2) {
-            LShooter.setPower(0.29);
-            RShooter.setPower(0.29);
+            LShooter.setPower(0.8);
+            RShooter.setPower(0.8);
         } else if (mode == 3) {
             LShooter.setPower(-0.25);
             RShooter.setPower(-0.25);
